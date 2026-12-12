@@ -32,6 +32,8 @@ export function Stage(props: { speaker: string; script: string[] }): JSX.Element
   const [shown, setShown] = useState<number>(reduced ? script[0].length : 0)
   const full: string = script[line % script.length]
   const done: boolean = shown >= full.length
+  // The longest line is laid out invisibly so the box keeps one height while lines change.
+  const longest: string = script.reduce((a: string, b: string): string => (b.length > a.length ? b : a), '')
 
   useEffect((): (() => void) => {
     if (reduced) return (): void => {}
@@ -79,7 +81,8 @@ export function Stage(props: { speaker: string; script: string[] }): JSX.Element
         <span className="underline" aria-hidden="true" />
         <span className="sr">{full}</span>
         <span className="line" aria-hidden="true">
-          {full.slice(0, shown)}
+          <span className="reserve">{longest}</span>
+          <span className="typed">{full.slice(0, shown)}</span>
         </span>
         <span className={`advance${done ? ' ready' : ''}`} aria-hidden="true" />
       </button>
