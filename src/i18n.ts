@@ -14,6 +14,12 @@ export interface Messages {
   loading: string
   loadFailed: string
   allReleases: string
+  sourceDirect: string
+  sourceMirror: string
+  directHint: string
+  mirrorHint: string
+  /** Shown only for locales whose readers commonly reach GitHub slowly. */
+  slowNotice?: { direct: string; useMirror: string; mirrored: string; useDirect: string }
   recommended: string
   released: string
   changelog: string
@@ -65,6 +71,16 @@ export const MESSAGES: Record<Locale, Messages> = {
     loading: '正在获取版本信息…',
     loadFailed: '无法获取版本信息，请直接前往 GitHub Releases。',
     allReleases: '全部版本',
+    sourceDirect: 'GitHub 直连',
+    sourceMirror: '镜像加速',
+    directHint: '从 GitHub 官方发布页下载。',
+    mirrorHint: '访问 GitHub 较慢时使用。镜像由第三方提供，请留意文件来源。',
+    slowNotice: {
+      direct: '在国内访问 GitHub 下载可能很慢，甚至失败。',
+      useMirror: '使用镜像加速',
+      mirrored: '已启用镜像加速。镜像由第三方提供，请留意文件来源。',
+      useDirect: '改回 GitHub 直连'
+    },
     recommended: '推荐',
     released: '发布于',
     changelog: '更新日志',
@@ -100,6 +116,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     loading: 'Fetching release info…',
     loadFailed: 'Could not load release info. Please visit GitHub Releases directly.',
     allReleases: 'All releases',
+    sourceDirect: 'GitHub',
+    sourceMirror: 'Mirror',
+    directHint: 'Downloads come straight from GitHub Releases.',
+    mirrorHint: 'Use if GitHub is slow for you. The mirror is run by a third party; check where the file comes from.',
     recommended: 'Recommended',
     released: 'Released',
     changelog: 'Release notes',
@@ -135,6 +155,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     loading: 'リリース情報を取得中…',
     loadFailed: 'リリース情報を取得できませんでした。GitHub Releases を直接ご確認ください。',
     allReleases: 'すべてのリリース',
+    sourceDirect: 'GitHub 直接',
+    sourceMirror: 'ミラー',
+    directHint: 'GitHub Releases から直接ダウンロードします。',
+    mirrorHint: 'GitHub が遅いときに使います。ミラーは第三者が運営しています。入手元にご注意ください。',
     recommended: 'おすすめ',
     released: '公開日',
     changelog: 'リリースノート',

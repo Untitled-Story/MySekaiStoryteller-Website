@@ -91,6 +91,17 @@ h2 { margin: 0 0 20px; padding: 0 24px; font-size: 1.7rem; font-weight: 900; col
 h3 { margin: 0; font-size: 1.05rem; }
 
 /* download: telop bands */
+.section-head { margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-right: 24px; }
+.section-head h2 { margin: 0 0 4px; }
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / 0.08); }
+.seg button { position: relative; z-index: 1; min-width: 96px; padding: 6px 16px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; border-radius: 999px; transition: color 0.2s ease-out; }
+.seg button[aria-checked='true'] { color: #fff; }
+.thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: rgb(255 255 255 / 0.2); transition: transform 0.2s ease-out; }
+.notice { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 64px; margin: 0 24px 18px; padding: 12px 18px; border-radius: 12px; border-left: 4px solid var(--accent); background: rgb(95 220 122 / 0.1); }
+.notice p { margin: 0; color: #fff; font-weight: 700; }
+.notice button { padding: 6px 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.35); background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background-color 0.15s ease-out; }
+.notice button:hover { background: rgb(255 255 255 / 0.12); }
+.hint { margin: 0 0 14px; min-height: 3em; font-size: 0.9rem; max-width: 40em; }
 .telop { margin: 0 -50vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 28px 24px; background: linear-gradient(90deg, transparent, rgb(74 73 104 / 0.75) 25%, rgb(74 73 104 / 0.75) 75%, transparent); }
 .telop + .telop { margin-top: 12px; }
 .telop-body { max-width: 1180px; margin: 0 auto; }
@@ -128,9 +139,9 @@ footer p { margin: 8px 0 0; }
   html { scroll-behavior: auto; }
   .character img, .advance.ready, .motes i { animation: none; }
   .motes { display: none; }
-  .button, .pbtn, .ghost, .langs button { transition: none; }
+  .button, .pbtn, .ghost, .langs button, .seg button, .thumb, .notice button { transition: none; }
   .button:hover, .pbtn:hover { transform: none; }
 }
 
 /* Interface chrome and the hero scene are not meant to be selected; descriptions, versions and file names stay selectable. */
-.topbar, .hero, h2, .button, .ghost, .pbtn, summary { -webkit-user-select: none; user-select: none; }
+.topbar, .hero, h2, .button, .ghost, .pbtn, summary, .seg, .notice { -webkit-user-select: none; user-select: none; }

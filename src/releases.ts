@@ -3,6 +3,13 @@ import type { Platform } from './i18n'
 export const REPO = 'Untitled-Story/MySekaiStoryteller'
 export const RELEASES_URL = `https://github.com/${REPO}/releases`
 
+/** Public GitHub download proxy for networks where github.com is slow. Third-party: swap it here if it goes away. */
+const MIRROR_PREFIX = 'https://gh-proxy.com/'
+
+export function mirrorUrl(url: string): string {
+  return `${MIRROR_PREFIX}${url}`
+}
+
 export interface ReleaseAsset {
   name: string
   url: string

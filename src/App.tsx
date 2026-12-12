@@ -5,6 +5,7 @@ import {
   detectPlatform,
   fetchReleases,
   formatSize,
+  mirrorUrl,
   RELEASES_URL,
   REPO,
   type Release,
@@ -29,8 +30,9 @@ function ReleaseBand(props: {
   t: Messages
   locale: Locale
   platform: Platform | null
+  downloadUrl: (url: string) => string
 }): JSX.Element {
-  const { title, release, t, locale, platform } = props
+  const { title, release, t, locale, platform, downloadUrl } = props
 
   return (
     <article className="telop">
@@ -53,7 +55,7 @@ function ReleaseBand(props: {
                 const a: ReleaseAsset | undefined = mainAsset(release, p)
                 if (a === undefined) return null
                 return (
-                  <a className={`pbtn${p === platform ? ' rec' : ''}`} href={a.url} key={p}>
+                  <a className={`pbtn${p === platform ? ' rec' : ''}`} href={downloadUrl(a.url)} key={p}>
                     {t.platforms[p]}
                     <small>{formatSize(a.size)}</small>
                   </a>
@@ -72,7 +74,7 @@ function ReleaseBand(props: {
                       {files.map(
                         (a: ReleaseAsset): JSX.Element => (
                           <li key={a.name}>
-                            <a href={a.url}>{a.name}</a> <span className="muted">{formatSize(a.size)}</span>
+                            <a href={downloadUrl(a.url)}>{a.name}</a> <span className="muted">{formatSize(a.size)}</span>
                           </li>
                         )
                       )}
@@ -91,13 +93,19 @@ function ReleaseBand(props: {
 export function App(): JSX.Element {
   const [locale, setLocale] = useState<Locale>(detectLocale)
   const [state, setState] = useState<LoadState>({ status: 'loading' })
+  const [useMirror, setUseMirror] = useState<boolean>((): boolean => localStorage.getItem('mirror') === '1')
   const t: Messages = MESSAGES[locale]
   const platform: Platform | null = detectPlatform()
+  const downloadUrl = (url: string): string => (useMirror ? mirrorUrl(url) : url)
 
   useEffect((): void => {
     document.documentElement.lang = locale
     localStorage.setItem('locale', locale)
   }, [locale])
+
+  useEffect((): void => {
+    localStorage.setItem('mirror', useMirror ? '1' : '0')
+  }, [useMirror])
 
   useEffect((): (() => void) => {
     const controller = new AbortController()
@@ -151,13 +159,34 @@ export function App(): JSX.Element {
 
       <main>
         <section id="download">
-          <h2>{t.downloadTitle}</h2>
+          <div className="section-head">
+            <h2>{t.downloadTitle}</h2>
+            <div className="seg" role="radiogroup" aria-label={t.downloadTitle}>
+              <span className="thumb" style={{ transform: useMirror ? 'translateX(100%)' : 'none' }} />
+              <button type="button" role="radio" aria-checked={!useMirror} onClick={(): void => setUseMirror(false)}>
+                {t.sourceDirect}
+              </button>
+              <button type="button" role="radio" aria-checked={useMirror} onClick={(): void => setUseMirror(true)}>
+                {t.sourceMirror}
+              </button>
+            </div>
+          </div>
+          {t.slowNotice ? (
+            <div className="notice" role="note">
+              <p>{useMirror ? t.slowNotice.mirrored : t.slowNotice.direct}</p>
+              <button type="button" onClick={(): void => setUseMirror(!useMirror)}>
+                {useMirror ? t.slowNotice.useDirect : t.slowNotice.useMirror}
+              </button>
+            </div>
+          ) : (
+            <p className="muted hint pad">{useMirror ? t.mirrorHint : t.directHint}</p>
+          )}
           {state.status === 'loading' && <p className="muted pad">{t.loading}</p>}
           {state.status === 'error' && <p className="muted pad">{t.loadFailed}</p>}
           {state.status === 'ready' && (
             <>
-              <ReleaseBand title={t.stable} release={state.data.stable} t={t} locale={locale} platform={platform} />
-              <ReleaseBand title={t.preview} release={state.data.preview} t={t} locale={locale} platform={platform} />
+              <ReleaseBand title={t.stable} release={state.data.stable} t={t} locale={locale} platform={platform} downloadUrl={downloadUrl} />
+              <ReleaseBand title={t.preview} release={state.data.preview} t={t} locale={locale} platform={platform} downloadUrl={downloadUrl} />
             </>
           )}
           <p className="pad">
